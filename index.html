@@ -3,186 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bima — Design × Systems Portfolio</title>
+<title>BIMA // UNIT-01 — Design × Systems</title>
 <meta name="description" content="Portfolio of Bima: creative designer and information systems developer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@700;900&family=Noto+Serif+JP:wght@900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="scan" aria-hidden="true"></div>
-<div class="boot" aria-hidden="true">
-  <div class="boot-inner">
-    <span class="boot-kanji">起動</span>
-    <span class="mono">SYSTEM BOOT · BMS-01</span>
-    <i class="boot-bar"></i>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ============ EMERGENCY BOOT ============ -->
+<div class="alert" id="alert" aria-hidden="true">
+  <div class="hexfield"></div>
+  <div class="alert-bar top"></div>
+  <div class="alert-core">
+    <p class="mono">SYSTEM ALERT · 緊急事態</p>
+    <h2 class="alert-title">EMERGENCY</h2>
+    <p class="alert-sub mono">PATTERN: <b>RED</b> · UNIT-01 ACTIVATION SEQUENCE</p>
+    <div class="alert-load"><i></i></div>
+    <p class="mono skip-hint">click to skip</p>
   </div>
+  <div class="alert-bar bottom"></div>
 </div>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Jakob's Law: familiar top nav. Hick's Law: 4 links + 1 CTA. -->
 <header class="nav">
   <a class="brand" href="#top" aria-label="Back to top">
-    <span class="hex-mini" aria-hidden="true"></span><b>BMS</b><span class="dim">//01</span>
+    <span class="hex-mini" aria-hidden="true"></span><b>BMS</b><span class="dim">//UNIT-01</span>
   </a>
   <nav aria-label="Main">
     <ul>
-      <li><a href="#about"><span class="mono">01</span>About</a></li>
-      <li><a href="#works"><span class="mono">02</span>Works</a></li>
-      <li><a href="#skills"><span class="mono">03</span>Skills</a></li>
+      <li><a href="#about"><span class="mono">01</span>Pilot</a></li>
+      <li><a href="#works"><span class="mono">02</span>Missions</a></li>
+      <li><a href="#skills"><span class="mono">03</span>Sync</a></li>
       <li><a href="#log"><span class="mono">04</span>Log</a></li>
     </ul>
   </nav>
+  <div class="nav-clock mono" aria-hidden="true"><span>J.S.T</span><b id="navclock">00:00:00</b></div>
   <a class="btn btn-sm" href="#contact"><span>Contact</span></a>
 </header>
 
 <main id="main">
 
-<!-- HERO -->
+<!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <span class="ghost" aria-hidden="true">CONSTRUCT</span>
-  <span class="vert mono" aria-hidden="true">設計者 · DESIGNER · 情報体系</span>
+  <div class="hero-hex" aria-hidden="true"></div>
+  <span class="ghost" aria-hidden="true">汎用設計型</span>
+
+  <aside class="hero-side mono" aria-hidden="true">
+    <span>A-15</span><span>A-14</span><span>A-13</span><span>A-12</span><span>A-11</span>
+  </aside>
 
   <div class="hero-text">
-    <p class="tag mono"><span class="dot"></span>STATUS: ONLINE <span class="sep">/</span> SYNC 98.4%</p>
+    <p class="tag mono"><span class="dot"></span>ACTIVATION CONFIRMED <span class="sep">/</span> SYNC <b id="sync">0.0</b>%</p>
+    <p class="serif-kicker">汎用設計型 決戦兵器</p>
     <h1>
       <span class="line glitch" data-text="CREATIVE">CREATIVE</span>
       <span class="line accent-box"><span>CONSTRUCT</span></span>
       <span class="line outline">DESIGN × SYSTEMS</span>
     </h1>
-    <p class="lead">I'm <strong>Bima</strong>, a designer and information-systems developer. I build interfaces that look sharp and work without friction.</p>
-    <!-- Fitts's Law: large targets. Von Restorff: one filled CTA. -->
+    <p class="lead">Pilot <strong>Bima</strong> — designer and information-systems developer. Interfaces built to look like weapons and work like instruments.</p>
     <div class="cta-row">
-      <a class="btn" href="#works"><span>View my work</span></a>
-      <a class="btn btn-ghost" href="#contact"><span>Get in touch</span></a>
+      <a class="btn" href="#works"><span>▶ Launch missions</span></a>
+      <a class="btn btn-ghost" href="#contact"><span>Open channel</span></a>
     </div>
   </div>
 
-  <figure class="emblem">
-    <div class="orbit" aria-hidden="true"></div>
-    <div class="orbit orbit-2" aria-hidden="true"></div>
-    <div class="hex-ring" aria-hidden="true"></div>
-    <div class="hex-core">
-      <span class="kanji">設計</span>
-      <span class="mono">DESIGN · SYSTEMS</span>
-    </div>
-    <figcaption class="mono">UNIT-01 · CORE ACTIVE</figcaption>
+  <!-- original mecha head line-art -->
+  <figure class="mecha">
+    <div class="ring r1" aria-hidden="true"></div>
+    <div class="ring r2" aria-hidden="true"></div>
+    <div class="ring r3" aria-hidden="true"></div>
+    <svg viewBox="0 0 400 440" role="img" aria-label="Mecha head schematic">
+      <defs>
+        <linearGradient id="armor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a0d12"/><stop offset="1" stop-color="#0e0f13"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g class="draw" fill="url(#armor)" stroke="#ff2e3f" stroke-width="2" stroke-linejoin="miter">
+        <!-- horn -->
+        <path d="M200 12 L214 120 L200 140 L186 120 Z"/>
+        <!-- crown -->
+        <path d="M120 120 L186 110 L200 150 L214 110 L280 120 L300 190 L262 200 L200 180 L138 200 L100 190 Z"/>
+        <!-- side armor -->
+        <path d="M100 190 L70 230 L80 330 L130 380 L150 300 L138 200 Z"/>
+        <path d="M300 190 L330 230 L320 330 L270 380 L250 300 L262 200 Z"/>
+        <!-- face plate -->
+        <path d="M138 200 L200 182 L262 200 L250 300 L226 360 L200 372 L174 360 L150 300 Z"/>
+        <!-- jaw -->
+        <path d="M160 330 L200 344 L240 330 L226 400 L200 420 L174 400 Z"/>
+        <!-- vents -->
+        <path d="M178 380 L222 380 M182 392 L218 392 M188 404 L212 404" fill="none"/>
+        <!-- panel lines -->
+        <path d="M100 190 L138 200 M300 190 L262 200 M150 300 L200 312 L250 300 M80 270 L130 260 M320 270 L270 260" fill="none" stroke-width="1"/>
+      </g>
+      <!-- eyes -->
+      <g class="eyes" filter="url(#glow)">
+        <path d="M152 236 L192 248 L188 262 L156 254 Z" fill="#ff2e3f"/>
+        <path d="M248 236 L208 248 L212 262 L244 254 Z" fill="#ff2e3f"/>
+      </g>
+      <!-- target crosshair -->
+      <g class="cross" stroke="#ff2e3f" stroke-width="1" fill="none" opacity=".7">
+        <circle cx="200" cy="250" r="150" stroke-dasharray="4 8"/>
+        <path d="M200 70 V100 M200 400 V430 M30 250 H60 M340 250 H370"/>
+      </g>
+    </svg>
+    <figcaption class="mono"><span>UNIT-01</span><span class="blink">● LIVE</span><span>PROTO-TYPE</span></figcaption>
   </figure>
+
+  <!-- timer like a mission clock -->
+  <div class="timer mono" aria-hidden="true">
+    <div class="timer-head"><span>活動限界まで</span><span>ACTIVE TIME REMAINING</span></div>
+    <div class="timer-digits" id="timer">05:00:00</div>
+    <div class="timer-mode"><span class="on">INTERNAL</span><span>EXTERNAL</span><span>SLOW</span><span>NORMAL</span><span class="on">RACING</span></div>
+  </div>
 </section>
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track mono">
-    <span>▲ WARNING</span><span>UI/UX DESIGN</span><span>設計</span><span>DESIGN SYSTEMS</span><span>▲ EMERGENCY</span><span>FRONT-END</span><span>体系</span><span>BRAND IDENTITY</span>
-    <span>▲ WARNING</span><span>UI/UX DESIGN</span><span>設計</span><span>DESIGN SYSTEMS</span><span>▲ EMERGENCY</span><span>FRONT-END</span><span>体系</span><span>BRAND IDENTITY</span>
+    <span>▲ WARNING</span><span>危険 DANGER</span><span>UI/UX DESIGN</span><span>▲ EMERGENCY</span><span>設計</span><span>DESIGN SYSTEMS</span><span>REFUSED</span><span>FRONT-END</span><span>体系</span><span>▲ WARNING</span><span>BRAND IDENTITY</span><span>警告</span>
+    <span>▲ WARNING</span><span>危険 DANGER</span><span>UI/UX DESIGN</span><span>▲ EMERGENCY</span><span>設計</span><span>DESIGN SYSTEMS</span><span>REFUSED</span><span>FRONT-END</span><span>体系</span><span>▲ WARNING</span><span>BRAND IDENTITY</span><span>警告</span>
   </div>
 </div>
 
-<!-- ABOUT — Proximity & Common Region -->
+<!-- ============ EPISODE 01 : PILOT ============ -->
 <section class="section" id="about">
-  <header class="sec-head">
-    <span class="mono idx">01 // 概要</span>
-    <h2>The Construct</h2>
-    <p>Who I am, in short blocks.</p>
+  <header class="titlecard">
+    <span class="tc-ep">EPISODE:01</span>
+    <h2><span class="tc-jp">操縦者</span>The Pilot</h2>
   </header>
+
   <div class="about-grid">
     <figure class="portrait">
       <div class="portrait-frame">
         <img src="assets/profile.jpg" alt="Portrait of Bima wearing white gloves, hands folded" width="1080" height="1080" loading="lazy">
+        <span class="pf-tag mono">TEST PLUG 01</span>
       </div>
-      <figcaption class="mono">PILOT: BIMA · ID BMS-01</figcaption>
+      <figcaption class="mono"><span>MONITOR</span><span class="okbox">CHECK OK</span></figcaption>
     </figure>
 
     <div class="about-info">
       <article class="panel">
         <h3 class="label mono">Profile</h3>
-        <p>Information Systems student focused on UI/UX, visual identity and web development. I like clean systems with a bold look.</p>
+        <p>Information Systems student focused on UI/UX, visual identity and web development. Clean systems, bold look.</p>
       </article>
       <article class="panel">
         <h3 class="label mono">Focus</h3>
         <p>Interface design, design systems, front-end builds, and data-driven dashboards.</p>
       </article>
       <article class="panel stats">
-        <h3 class="label mono">Stats</h3>
+        <h3 class="label mono">Pilot data</h3>
         <dl>
-          <div><dt>Projects</dt><dd data-count="12">0</dd></div>
+          <div><dt>Missions</dt><dd data-count="12">0</dd></div>
           <div><dt>Years</dt><dd data-count="3">0</dd></div>
-          <div><dt>Status</dt><dd class="ok">AVAILABLE</dd></div>
+          <div><dt>Status</dt><dd class="ok">STANDBY</dd></div>
         </dl>
       </article>
     </div>
   </div>
+
+  <!-- triple-computer decision panel -->
+  <div class="oracle" aria-label="Hiring decision by three computers: all approved">
+    <p class="oracle-title mono">DECISION SYSTEM · 審議中 · QUERY: <b>HIRE THIS PILOT?</b></p>
+    <div class="oracle-grid">
+      <div class="node n1"><span class="mono">ORACLE·1</span><b>BALTHA</b><em>承認</em><i>APPROVED</i></div>
+      <div class="node n2"><span class="mono">ORACLE·2</span><b>KAIROS</b><em>承認</em><i>APPROVED</i></div>
+      <div class="node n3"><span class="mono">ORACLE·3</span><b>VESPER</b><em>承認</em><i>APPROVED</i></div>
+    </div>
+    <p class="oracle-result mono">RESULT: <b>UNANIMOUS</b> · CODE 601 CLEARED</p>
+  </div>
 </section>
 
-<!-- WORKS — Miller's Law: 4 items -->
+<!-- ============ EPISODE 02 : MISSIONS ============ -->
 <section class="section" id="works">
-  <header class="sec-head">
-    <span class="mono idx">02 // 作品</span>
-    <h2>Classified Works</h2>
-    <p>Selected projects. Replace these with real case studies.</p>
+  <header class="titlecard">
+    <span class="tc-ep">EPISODE:02</span>
+    <h2><span class="tc-jp">作戦記録</span>Classified Missions</h2>
   </header>
   <div class="works">
     <article class="panel work">
-      <div class="work-top"><span class="mono">PRJ-001</span><span class="pill">UI/UX</span></div>
+      <div class="work-top"><span class="mono">OP-001 · 危険度 A</span><span class="pill">UI/UX</span></div>
       <h3>Tactical Command Dashboard</h3>
       <p>Monitoring dashboard with clear hierarchy and live status cards.</p>
       <ul class="chips"><li>Figma</li><li>React</li><li>Charts</li></ul>
+      <span class="stamp">CLASSIFIED</span>
     </article>
     <article class="panel work">
-      <div class="work-top"><span class="mono">PRJ-002</span><span class="pill">Web App</span></div>
+      <div class="work-top"><span class="mono">OP-002 · 危険度 B</span><span class="pill">Web App</span></div>
       <h3>Inventory Matrix</h3>
       <p>Stock and asset tracking system with role-based access.</p>
       <ul class="chips"><li>Laravel</li><li>MySQL</li></ul>
+      <span class="stamp">CLEARED</span>
     </article>
     <article class="panel work">
-      <div class="work-top"><span class="mono">PRJ-003</span><span class="pill">Branding</span></div>
+      <div class="work-top"><span class="mono">OP-003 · 危険度 B</span><span class="pill">Branding</span></div>
       <h3>Analog Audio Cover Art</h3>
       <p>Visual identity and cover series for an independent music project.</p>
       <ul class="chips"><li>Illustrator</li><li>Photoshop</li></ul>
+      <span class="stamp">CLEARED</span>
     </article>
     <article class="panel work">
-      <div class="work-top"><span class="mono">PRJ-004</span><span class="pill">System</span></div>
+      <div class="work-top"><span class="mono">OP-004 · 危険度 S</span><span class="pill">System</span></div>
       <h3>Resource Distribution Hub</h3>
       <p>Internal tool to plan and distribute resources across teams.</p>
       <ul class="chips"><li>Vue</li><li>REST API</li></ul>
+      <span class="stamp">CLASSIFIED</span>
     </article>
   </div>
 </section>
 
-<!-- SKILLS -->
+<!-- ============ EPISODE 03 : SYNC ============ -->
 <section class="section" id="skills">
-  <header class="sec-head">
-    <span class="mono idx">03 // 技能</span>
-    <h2>Dual Directive</h2>
-    <p>Two sides of the same craft.</p>
+  <header class="titlecard">
+    <span class="tc-ep">EPISODE:03</span>
+    <h2><span class="tc-jp">同調率</span>Synchronization</h2>
   </header>
+
+  <div class="wave-panel">
+    <div class="wave-head mono"><span>PSYCHOGRAPH DISPLAY</span><span>HARMONICS: <b>NORMAL</b></span><span>BORDER-LINE ▲</span></div>
+    <canvas id="wave" height="180" aria-hidden="true"></canvas>
+    <div class="wave-axis mono" aria-hidden="true"><span>-4</span><span>-3</span><span>-2</span><span>-1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span></div>
+  </div>
+
   <div class="grid-2">
     <article class="panel">
       <h3 class="label mono">A · Creative</h3>
       <ul class="meters">
-        <li><span>UI / UX Design</span><i style="--v:90%"></i></li>
-        <li><span>Visual Identity</span><i style="--v:80%"></i></li>
-        <li><span>Typography &amp; Layout</span><i style="--v:75%"></i></li>
+        <li><span>UI / UX Design <b>90%</b></span><i style="--v:90%"></i></li>
+        <li><span>Visual Identity <b>80%</b></span><i style="--v:80%"></i></li>
+        <li><span>Typography &amp; Layout <b>75%</b></span><i style="--v:75%"></i></li>
       </ul>
     </article>
     <article class="panel">
       <h3 class="label mono">B · Systems</h3>
       <ul class="meters">
-        <li><span>Front-end Development</span><i style="--v:85%"></i></li>
-        <li><span>Database Design</span><i style="--v:75%"></i></li>
-        <li><span>Systems Analysis</span><i style="--v:70%"></i></li>
+        <li><span>Front-end Development <b>85%</b></span><i style="--v:85%"></i></li>
+        <li><span>Database Design <b>75%</b></span><i style="--v:75%"></i></li>
+        <li><span>Systems Analysis <b>70%</b></span><i style="--v:70%"></i></li>
       </ul>
     </article>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
+<!-- ============ EPISODE 04 : LOG ============ -->
 <section class="section" id="log">
-  <header class="sec-head">
-    <span class="mono idx">04 // 経歴</span>
-    <h2>Mission Log</h2>
-    <p>Education and experience, newest first.</p>
+  <header class="titlecard">
+    <span class="tc-ep">EPISODE:04</span>
+    <h2><span class="tc-jp">戦闘記録</span>Mission Log</h2>
   </header>
   <ol class="timeline">
     <li><span class="mono when">2025 — NOW</span><h3>Freelance UI/UX Designer</h3><p>Design and build websites and dashboards for small clients.</p></li>
@@ -191,13 +262,15 @@
   </ol>
 </section>
 
-<!-- CONTACT — Peak-End Rule -->
+<!-- ============ FINALE ============ -->
 <section class="contact" id="contact">
   <div class="hazard" aria-hidden="true"></div>
+  <div class="contact-hex" aria-hidden="true"></div>
   <div class="contact-inner">
-    <span class="mono idx">05 // 連絡</span>
+    <span class="tc-ep">FINAL EPISODE</span>
     <p class="warn mono">▲ INCOMING TRANSMISSION ▲</p>
     <h2>Open Comm Link</h2>
+    <p class="serif-quote">Take care of yourself.</p>
     <p>Have a project in mind? Send a message — I usually reply within a day.</p>
     <div class="cta-row center">
       <a class="btn" href="mailto:your-email@example.com"><span>Send email</span></a>
@@ -210,8 +283,8 @@
 </main>
 
 <footer class="foot">
-  <span class="ghost-foot" aria-hidden="true">設計 × 体系</span>
-  <p class="mono">© <span id="yr"></span> BIMA · DESIGN × SYSTEMS · <span id="clock">--:--:--</span> WIB</p>
+  <span class="ghost-foot" aria-hidden="true">終劇</span>
+  <p class="mono">© <span id="yr"></span> BIMA · UNIT-01 · DESIGN × SYSTEMS · <span id="clock">--:--:--</span> WIB</p>
 </footer>
 
 <script src="main.js"></script>
