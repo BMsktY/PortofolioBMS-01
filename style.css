@@ -79,6 +79,24 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,7.5vw,6rem);l
 .hex-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .emblem figcaption{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:.75rem;color:var(--muted)}
 
+.hex-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:radial-gradient(circle,#24161a,var(--surface) 70%)}
+.hex-badge .kanji{font-family:var(--display);font-size:clamp(3.5rem,8vw,5.5rem);color:var(--accent);line-height:1}
+.hex-badge .mono{font-size:.75rem;color:var(--muted)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:20px;align-items:start}
+.about-side{display:grid;gap:20px}
+.portrait{margin:0}
+.portrait-frame{border:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;
+  box-shadow:0 0 0 4px var(--surface),0 0 40px rgba(224,72,62,.18)}
+.portrait-frame img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.portrait figcaption{text-align:center;font-size:.75rem;color:var(--muted);margin-top:10px}
+.stats dl{display:grid;gap:12px}
+.stats dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}
+.stats dt{color:var(--muted)}
+.stats dd{font-family:var(--mono);color:var(--text)}
+
 /* STRIPE */
 .stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,transparent 14px 28px);opacity:.55}
 .stripe.thin{height:6px;opacity:.4}
@@ -131,7 +149,8 @@ h3{font-size:1.15rem;font-weight:600;margin-bottom:8px}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;text-align:left}
   .emblem{order:-1;width:min(260px,70vw)}
-  .grid-3,.grid-2{grid-template-columns:1fr}
+  .grid-3,.grid-2,.about-grid{grid-template-columns:1fr}
+  .portrait{order:-1;max-width:360px;justify-self:center}
   .nav nav{display:none}
   .nav .btn-sm{margin-left:auto}
 }
