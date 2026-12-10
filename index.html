@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bima — Design × Systems Portfolio</title>
+<meta name="description" content="Portfolio of Bima: creative designer and information systems developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Jakob's Law: familiar top nav. Hick's Law: only 5 choices. -->
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Back to top">
+    <span class="hex-mini" aria-hidden="true"></span> BMS<span class="dim">//01</span>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#log">Experience</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-sm" href="#contact">Contact</a>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="tag mono"><span class="dot"></span> SYSTEM ONLINE · 設計 × 体系</p>
+    <h1>
+      <span class="line">Creative</span>
+      <span class="line accent-box">Construct</span>
+      <span class="line outline">Design × Systems</span>
+    </h1>
+    <p class="lead">I'm <strong>Bima</strong>, a designer and information-systems developer. I build interfaces that look sharp and work without friction.</p>
+    <!-- Fitts's Law: large primary target. Von Restorff: one red CTA. -->
+    <div class="cta-row">
+      <a class="btn" href="#works">View my work</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <figure class="emblem">
+    <div class="hex-ring" aria-hidden="true"></div>
+    <div class="hex-photo">
+      <img src="assets/profile.jpg" alt="Portrait of Bima wearing white gloves, hands folded" width="1080" height="1080">
+    </div>
+    <figcaption class="mono">UNIT-01 · PILOT: BIMA</figcaption>
+  </figure>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<!-- ABOUT — Law of Proximity & Common Region: info grouped in cards -->
+<section class="section" id="about">
+  <header class="sec-head">
+    <span class="mono idx">01 // 概要</span>
+    <h2>The Construct</h2>
+    <p>Who I am, in three short blocks.</p>
+  </header>
+  <div class="grid-3">
+    <article class="card">
+      <h3 class="mono label">Profile</h3>
+      <p>Information Systems student focused on UI/UX, visual identity and web development. I like clean systems with a bold look.</p>
+    </article>
+    <article class="card">
+      <h3 class="mono label">Focus</h3>
+      <p>Interface design, design systems, front-end builds, and data-driven dashboards.</p>
+    </article>
+    <article class="card">
+      <h3 class="mono label">Status</h3>
+      <p><span class="pill ok">Available</span> Open to freelance and internship work.</p>
+    </article>
+  </div>
+</section>
+
+<!-- WORKS — Miller's Law: 4 items max -->
+<section class="section" id="works">
+  <header class="sec-head">
+    <span class="mono idx">02 // 作品</span>
+    <h2>Classified Works</h2>
+    <p>Selected projects. Replace these with real case studies.</p>
+  </header>
+  <div class="grid-2">
+    <article class="card work">
+      <div class="work-top"><span class="mono">PRJ-001</span><span class="pill">UI/UX</span></div>
+      <h3>Tactical Command Dashboard</h3>
+      <p>Monitoring dashboard with clear hierarchy and live status cards.</p>
+      <ul class="chips"><li>Figma</li><li>React</li><li>Charts</li></ul>
+    </article>
+    <article class="card work">
+      <div class="work-top"><span class="mono">PRJ-002</span><span class="pill">Web App</span></div>
+      <h3>Inventory Matrix</h3>
+      <p>Stock and asset tracking system with role-based access.</p>
+      <ul class="chips"><li>Laravel</li><li>MySQL</li></ul>
+    </article>
+    <article class="card work">
+      <div class="work-top"><span class="mono">PRJ-003</span><span class="pill">Branding</span></div>
+      <h3>Analog Audio Cover Art</h3>
+      <p>Visual identity and cover series for an independent music project.</p>
+      <ul class="chips"><li>Illustrator</li><li>Photoshop</li></ul>
+    </article>
+    <article class="card work">
+      <div class="work-top"><span class="mono">PRJ-004</span><span class="pill">System</span></div>
+      <h3>Resource Distribution Hub</h3>
+      <p>Internal tool to plan and distribute resources across teams.</p>
+      <ul class="chips"><li>Vue</li><li>REST API</li></ul>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS — chunked in two columns -->
+<section class="section" id="skills">
+  <header class="sec-head">
+    <span class="mono idx">03 // 技能</span>
+    <h2>Dual Directive</h2>
+    <p>Two sides of the same craft.</p>
+  </header>
+  <div class="grid-2">
+    <article class="card">
+      <h3 class="mono label">Creative</h3>
+      <ul class="meters">
+        <li><span>UI / UX Design</span><i style="--v:90%"></i></li>
+        <li><span>Visual Identity</span><i style="--v:80%"></i></li>
+        <li><span>Typography &amp; Layout</span><i style="--v:75%"></i></li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3 class="mono label">Systems</h3>
+      <ul class="meters">
+        <li><span>Front-end Development</span><i style="--v:85%"></i></li>
+        <li><span>Database Design</span><i style="--v:75%"></i></li>
+        <li><span>Systems Analysis</span><i style="--v:70%"></i></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- EXPERIENCE — timeline -->
+<section class="section" id="log">
+  <header class="sec-head">
+    <span class="mono idx">04 // 経歴</span>
+    <h2>Mission Log</h2>
+    <p>Education and experience, newest first.</p>
+  </header>
+  <ol class="timeline">
+    <li><span class="mono when">2025 — NOW</span><h3>Freelance UI/UX Designer</h3><p>Design and build websites and dashboards for small clients.</p></li>
+    <li><span class="mono when">2024</span><h3>Graphic Design Intern</h3><p>Social media assets and brand guideline work.</p></li>
+    <li><span class="mono when">2023 — NOW</span><h3>Information Systems Student</h3><p>Focus on human–computer interaction and software engineering.</p></li>
+  </ol>
+</section>
+
+<!-- CONTACT — Peak-End Rule: strong, simple ending -->
+<section class="section contact" id="contact">
+  <span class="mono idx">05 // 連絡</span>
+  <h2>Open Comm Link</h2>
+  <p>Have a project in mind? Send a message — I usually reply within a day.</p>
+  <div class="cta-row center">
+    <a class="btn" href="mailto:your-email@example.com">Send email</a>
+    <a class="btn btn-ghost" href="https://github.com/BMsktY" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="stripe thin" aria-hidden="true"></div>
+  <p class="mono">© <span id="yr"></span> BIMA · DESIGN × SYSTEMS · <span id="clock">--:--:--</span> WIB</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
