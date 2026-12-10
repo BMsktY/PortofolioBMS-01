@@ -13,6 +13,10 @@
 <body>
 <div class="scan" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="reticle" id="reticle" aria-hidden="true"></div>
+<span class="reticle-label" id="rlabel" aria-hidden="true">LOCK</span>
+<div class="flash" id="flash" aria-hidden="true"></div>
 
 <!-- ============ EMERGENCY BOOT ============ -->
 <div class="alert" id="alert" aria-hidden="true">
@@ -112,6 +116,7 @@
         <path d="M200 70 V100 M200 400 V430 M30 250 H60 M340 250 H370"/>
       </g>
     </svg>
+    <span class="mecha-hint mono">CLICK UNIT TO OVERDRIVE</span>
     <figcaption class="mono"><span>UNIT-01</span><span class="blink">● LIVE</span><span>PROTO-TYPE</span></figcaption>
   </figure>
 
@@ -166,16 +171,6 @@
     </div>
   </div>
 
-  <!-- triple-computer decision panel -->
-  <div class="oracle" aria-label="Hiring decision by three computers: all approved">
-    <p class="oracle-title mono">DECISION SYSTEM · 審議中 · QUERY: <b>HIRE THIS PILOT?</b></p>
-    <div class="oracle-grid">
-      <div class="node n1"><span class="mono">ORACLE·1</span><b>BALTHA</b><em>承認</em><i>APPROVED</i></div>
-      <div class="node n2"><span class="mono">ORACLE·2</span><b>KAIROS</b><em>承認</em><i>APPROVED</i></div>
-      <div class="node n3"><span class="mono">ORACLE·3</span><b>VESPER</b><em>承認</em><i>APPROVED</i></div>
-    </div>
-    <p class="oracle-result mono">RESULT: <b>UNANIMOUS</b> · CODE 601 CLEARED</p>
-  </div>
 </section>
 
 <!-- ============ EPISODE 02 : MISSIONS ============ -->
@@ -185,32 +180,36 @@
     <h2><span class="tc-jp">作戦記録</span>Classified Missions</h2>
   </header>
   <div class="works">
-    <article class="panel work">
+    <article class="panel work" data-op="0" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="work-top"><span class="mono">OP-001 · 危険度 A</span><span class="pill">UI/UX</span></div>
       <h3>Tactical Command Dashboard</h3>
       <p>Monitoring dashboard with clear hierarchy and live status cards.</p>
       <ul class="chips"><li>Figma</li><li>React</li><li>Charts</li></ul>
+      <span class="open-hint mono">▶ OPEN FILE</span>
       <span class="stamp">CLASSIFIED</span>
     </article>
-    <article class="panel work">
+    <article class="panel work" data-op="1" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="work-top"><span class="mono">OP-002 · 危険度 B</span><span class="pill">Web App</span></div>
       <h3>Inventory Matrix</h3>
       <p>Stock and asset tracking system with role-based access.</p>
       <ul class="chips"><li>Laravel</li><li>MySQL</li></ul>
+      <span class="open-hint mono">▶ OPEN FILE</span>
       <span class="stamp">CLEARED</span>
     </article>
-    <article class="panel work">
+    <article class="panel work" data-op="2" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="work-top"><span class="mono">OP-003 · 危険度 B</span><span class="pill">Branding</span></div>
       <h3>Analog Audio Cover Art</h3>
       <p>Visual identity and cover series for an independent music project.</p>
       <ul class="chips"><li>Illustrator</li><li>Photoshop</li></ul>
+      <span class="open-hint mono">▶ OPEN FILE</span>
       <span class="stamp">CLEARED</span>
     </article>
-    <article class="panel work">
+    <article class="panel work" data-op="3" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="work-top"><span class="mono">OP-004 · 危険度 S</span><span class="pill">System</span></div>
       <h3>Resource Distribution Hub</h3>
       <p>Internal tool to plan and distribute resources across teams.</p>
       <ul class="chips"><li>Vue</li><li>REST API</li></ul>
+      <span class="open-hint mono">▶ OPEN FILE</span>
       <span class="stamp">CLASSIFIED</span>
     </article>
   </div>
@@ -279,6 +278,24 @@
   </div>
   <div class="hazard" aria-hidden="true"></div>
 </section>
+
+<dialog class="dossier" id="dossier" aria-labelledby="d-title">
+  <div class="d-hazard" aria-hidden="true"></div>
+  <button class="d-close mono" id="d-close" aria-label="Close">✕ CLOSE</button>
+  <div class="d-body">
+    <p class="mono d-meta" id="d-meta"></p>
+    <h3 id="d-title"></h3>
+    <div class="d-grid">
+      <div class="d-visual" id="d-visual" aria-hidden="true"><span class="mono">NO IMAGE</span><b>00</b><i class="mono">ADD SCREENSHOT</i></div>
+      <div class="d-info">
+        <h4 class="label mono">Briefing</h4><p id="d-brief"></p>
+        <h4 class="label mono">Role</h4><p id="d-role"></p>
+        <h4 class="label mono">Outcome</h4><p id="d-out"></p>
+        <ul class="chips" id="d-tools"></ul>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 </main>
 

@@ -91,3 +91,133 @@ if (cv) {
   };
   draw();
 }
+
+/* ================= v3 INTERACTIONS ================= */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Mission dossiers — edit these with real project details
+const OPS = [
+  { code: 'OP-001 · 危険度 A · UI/UX', title: 'Tactical Command Dashboard',
+    brief: 'A monitoring dashboard for an operations team that needed to see the state of many systems at a glance.',
+    role: 'UI/UX designer — research, wireframes, visual design and the component library.',
+    out: 'Cleaner hierarchy and faster scanning: critical alerts are visible in under 3 seconds.',
+    tools: ['Figma', 'React', 'Charts'] },
+  { code: 'OP-002 · 危険度 B · WEB APP', title: 'Inventory Matrix',
+    brief: 'Stock and asset tracking for a small business that was still using spreadsheets.',
+    role: 'Full-stack developer — database design, Laravel back end and admin UI.',
+    out: 'Role-based access, stock alerts and monthly reports in one place.',
+    tools: ['Laravel', 'MySQL', 'Blade'] },
+  { code: 'OP-003 · 危険度 B · BRANDING', title: 'Analog Audio Cover Art',
+    brief: 'Visual identity and a cover series for an independent music project.',
+    role: 'Graphic designer — concept, typography, illustration and print files.',
+    out: 'A consistent series of covers and social assets for each release.',
+    tools: ['Illustrator', 'Photoshop'] },
+  { code: 'OP-004 · 危険度 S · SYSTEM', title: 'Resource Distribution Hub',
+    brief: 'An internal tool to plan and distribute resources across several teams.',
+    role: 'Front-end developer and systems analyst.',
+    out: 'One shared schedule instead of scattered chats and sheets.',
+    tools: ['Vue', 'REST API'] },
+];
+const dlg = $('#dossier');
+let lastCard = null;
+const openOp = (i, card) => {
+  const o = OPS[i]; lastCard = card;
+  $('#d-meta').textContent = o.code;
+  $('#d-title').textContent = o.title;
+  $('#d-brief').textContent = o.brief;
+  $('#d-role').textContent = o.role;
+  $('#d-out').textContent = o.out;
+  $('#d-tools').innerHTML = o.tools.map((t) => `<li>${t}</li>`).join('');
+  $('#d-visual b').textContent = String(i + 1).padStart(2, '0');
+  const info = dlg.querySelector('.d-info');
+  info.classList.remove('reveal-lines'); void info.offsetWidth; info.classList.add('reveal-lines');
+  [...info.children].forEach((c, k) => (c.style.animationDelay = 0.15 + k * 0.06 + 's'));
+  dlg.showModal();
+  scramble($('#d-title'));
+};
+document.querySelectorAll('.work').forEach((card) => {
+  const i = +card.dataset.op;
+  card.addEventListener('click', () => openOp(i, card));
+  card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOp(i, card); } });
+  // tilt + spotlight
+  card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
+    if (!reduce) card.style.transform = `perspective(800px) rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 8}deg) translateY(-4px)`;
+  });
+  card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+});
+$('#d-close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => lastCard && lastCard.focus());
+
+// Text scramble / decode
+const GLYPHS = '█▓▒░<>/\\[]=+*#01アイウエオカキ';
+function scramble(el) {
+  if (reduce) return;
+  const final = el.textContent; let f = 0;
+  const run = () => {
+    el.textContent = final.split('').map((ch, i) => (i < f / 2 || ch === ' ' ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join('');
+    if (f++ < final.length * 2) requestAnimationFrame(run); else el.textContent = final;
+  };
+  run();
+}
+const tcObs = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.querySelectorAll('.tc-ep').forEach(scramble); tcObs.unobserve(e.target); }
+}), { threshold: 0.4 });
+document.querySelectorAll('.titlecard').forEach((t) => tcObs.observe(t));
+
+// Scroll progress
+const prog = $('#progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight)})`;
+}, { passive: true });
+
+// Reticle cursor
+const ret = $('#reticle'), rl = $('#rlabel');
+if (matchMedia('(hover:hover)').matches && !reduce) {
+  document.body.classList.add('has-reticle');
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
+  const follow = () => {
+    cx += (tx - cx) * 0.25; cy += (ty - cy) * 0.25;
+    ret.style.left = cx + 'px'; ret.style.top = cy + 'px';
+    rl.style.left = cx + 22 + 'px'; rl.style.top = cy + 18 + 'px';
+    requestAnimationFrame(follow);
+  };
+  follow();
+  document.querySelectorAll('a,button,.work,.mecha').forEach((el) => {
+    el.addEventListener('pointerenter', () => { ret.classList.add('hot'); rl.style.opacity = 1; rl.textContent = el.classList.contains('mecha') ? 'OVERDRIVE' : el.classList.contains('work') ? 'OPEN FILE' : 'LOCK'; });
+    el.addEventListener('pointerleave', () => { ret.classList.remove('hot'); rl.style.opacity = 0; });
+  });
+}
+
+// Magnetic buttons
+if (!reduce) document.querySelectorAll('.btn').forEach((b) => {
+  b.addEventListener('pointermove', (e) => {
+    const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+  });
+  b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+});
+
+// Mecha: parallax to mouse + click overdrive
+const mecha = $('.mecha');
+if (mecha && !reduce) {
+  const svg = mecha.querySelector('svg');
+  $('.hero').addEventListener('pointermove', (e) => {
+    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+    svg.style.transform = `perspective(900px) rotateY(${x * 18}deg) rotateX(${-y * 12}deg)`;
+  });
+}
+mecha?.addEventListener('click', () => {
+  if (mecha.classList.contains('berserk')) return;
+  mecha.classList.add('berserk');
+  if (!reduce) {
+    document.body.classList.add('shake'); $('#flash').classList.add('go');
+    setTimeout(() => { document.body.classList.remove('shake'); $('#flash').classList.remove('go'); }, 520);
+  }
+  syncEl.textContent = '400.0';
+  setTimeout(() => mecha.classList.remove('berserk'), 2500);
+});
