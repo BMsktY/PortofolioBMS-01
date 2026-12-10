@@ -44,9 +44,12 @@ const countUp = (el) => {
 // Reveal on scroll
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
+    // toggle so animations replay every time a section re-enters
     if (e.isIntersecting) {
-      e.target.classList.add('in'); io.unobserve(e.target);
-      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      if (!e.target.classList.contains('in')) e.target.querySelectorAll('[data-count]').forEach(countUp);
+      e.target.classList.add('in');
+    } else {
+      e.target.classList.remove('in');
     }
   });
 }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
@@ -163,7 +166,7 @@ function scramble(el) {
   run();
 }
 const tcObs = new IntersectionObserver((es) => es.forEach((e) => {
-  if (e.isIntersecting) { e.target.querySelectorAll('.tc-ep').forEach(scramble); tcObs.unobserve(e.target); }
+  if (e.isIntersecting) e.target.querySelectorAll('.tc-ep').forEach(scramble);
 }), { threshold: 0.4 });
 document.querySelectorAll('.titlecard').forEach((t) => tcObs.observe(t));
 
@@ -221,3 +224,43 @@ mecha?.addEventListener('click', () => {
   syncEl.textContent = '400.0';
   setTimeout(() => mecha.classList.remove('berserk'), 2500);
 });
+
+/* ================= v4 ================= */
+// Replay hero animations when scrolling back to top
+const hero = $('.hero');
+let heroSeen = false;
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) {
+    if (heroSeen) {
+      hero.classList.remove('again'); hero.classList.add('replay'); void hero.offsetWidth;
+      hero.classList.remove('replay'); hero.classList.add('again');
+      $('h1 .accent-box').replaceWith($('h1 .accent-box').cloneNode(true)); // restart wipe
+      scramble($('.serif-kicker'));
+    }
+  } else heroSeen = true;
+}, { threshold: 0.25 }).observe(hero);
+
+// Interactive portrait: tilt + click/Enter to scan
+const pt = $('.portrait');
+if (pt) {
+  const frame = pt.querySelector('.portrait-frame');
+  if (!reduce) {
+    pt.addEventListener('pointermove', (e) => {
+      const r = frame.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      frame.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg) scale(1.03)`;
+    });
+    pt.addEventListener('pointerleave', () => { frame.style.transform = ''; });
+  }
+  const scan = () => {
+    pt.classList.remove('scanning'); void pt.offsetWidth; pt.classList.add('scanning');
+    pt.querySelector('.okbox').textContent = 'SCANNING';
+    clearTimeout(pt._t);
+    pt._t = setTimeout(() => { pt.classList.remove('scanning'); pt.querySelector('.okbox').textContent = 'CHECK OK'; }, 3200);
+  };
+  pt.addEventListener('click', scan);
+  pt.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scan(); } });
+  if (ret) {
+    pt.addEventListener('pointerenter', () => { ret.classList.add('hot'); rl.style.opacity = 1; rl.textContent = 'SCAN'; });
+    pt.addEventListener('pointerleave', () => { ret.classList.remove('hot'); rl.style.opacity = 0; });
+  }
+}
