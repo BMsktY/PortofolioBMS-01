@@ -7,10 +7,18 @@ const tick = () => {
 tick();
 setInterval(tick, 1000);
 
+// Count-up stats
+const countUp = (el) => {
+  const end = +el.dataset.count; let n = 0;
+  const step = () => { n++; el.textContent = n + (n === end && end >= 10 ? '+' : ''); if (n < end) setTimeout(step, 60); };
+  step();
+};
+
 // Reveal sections on scroll
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target);
+      e.target.querySelectorAll('[data-count]').forEach(countUp); }
   });
 }, { threshold: 0.12 });
 document.querySelectorAll('.section').forEach((s) => { s.classList.add('reveal'); io.observe(s); });
