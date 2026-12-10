@@ -20,7 +20,7 @@ const io = new IntersectionObserver((entries) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target);
       e.target.querySelectorAll('[data-count]').forEach(countUp); }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
 document.querySelectorAll('.section').forEach((s) => { s.classList.add('reveal'); io.observe(s); });
 
 // Highlight current nav link
