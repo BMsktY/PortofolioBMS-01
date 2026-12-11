@@ -481,7 +481,7 @@ body.has-reticle,body.has-reticle *{cursor:none!important}
 .pilot-info{display:grid;grid-template-columns:1fr;gap:14px;align-content:stretch}
 .pilot-info .panel{min-width:0}
 .pilot-info .stats dl{grid-template-columns:1fr;gap:12px}
-.pilot-info .stats dd{font-size:1.55rem}
+.pilot-info .stats dd{font-size:1rem}
 .pilot-stage .portrait{grid-area:auto;align-self:initial;width:min(100%,360px);margin:0 auto;cursor:pointer;perspective:800px}
 .pilot-stage .portrait-frame img{aspect-ratio:4/4.5;object-fit:cover}
 .pilot-stage .portrait-frame{transition:transform .2s ease-out,filter .3s}
@@ -546,10 +546,28 @@ body.has-reticle,body.has-reticle *{cursor:none!important}
   .pilot-stage-head{gap:8px}
   .pilot-ident h3{font-size:clamp(1.45rem,6vw,2rem)}
   .pilot-ident p{font-size:.55rem}
-  .pilot-info .stats dd{font-size:1.2rem}
+  .pilot-info .stats dd{font-size:.9rem}
   .pilot-data-columns{grid-template-columns:1fr}
 }
 
 @media (prefers-reduced-motion:reduce){
   .reveal-lines>*{opacity:1;transform:none;animation:none}
+}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:28px;min-height:auto}
+  .hero-text,.mecha,.timer{grid-column:1;min-width:0}
+  .hero-text{width:100%}
+  .mecha{width:min(280px,70vw);justify-self:center;margin:0 auto}
+  .timer{justify-self:stretch;width:100%;margin-top:0}
+}
+
+@media (max-width:600px){
+  .hero{gap:20px;padding:32px 16px}
+  .hero h1{font-size:clamp(2.5rem,11vw,3.3rem)}
+  .hero .lead{font-size:1rem}
+  .timer-head{gap:8px;font-size:.55rem}
+  .timer-digits{font-size:clamp(1.7rem,8vw,2.4rem)}
+  .timer-mode{justify-content:space-between;gap:4px}
+  .timer-mode span{padding:2px 4px;font-size:.55rem}
 }
