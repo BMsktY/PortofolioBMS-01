@@ -55,8 +55,26 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
 document.querySelectorAll('.section').forEach((s) => { s.classList.add('reveal'); io.observe(s); });
 
-// Nav highlight
+// Nav highlight & mobile menu toggle
+const headerNav = $('.nav');
+const navToggle = $('#nav-toggle');
+const closeMenu = () => {
+  if (!headerNav || !navToggle) return;
+  headerNav.classList.remove('menu-open');
+  navToggle.setAttribute('aria-expanded', 'false');
+};
+navToggle?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = headerNav.classList.toggle('menu-open');
+  navToggle.setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('click', (e) => {
+  if (headerNav?.classList.contains('menu-open') && !headerNav.contains(e.target)) closeMenu();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
 const links = [...document.querySelectorAll('.nav ul a')];
+links.forEach((l) => l.addEventListener('click', closeMenu));
 const spy = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (e.isIntersecting) links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
@@ -69,7 +87,10 @@ const cv = $('#wave');
 if (cv) {
   const ctx = cv.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const resize = () => { cv.width = cv.clientWidth * devicePixelRatio; cv.height = 180 * devicePixelRatio; };
+  const resize = () => {
+    cv.width = cv.clientWidth * devicePixelRatio;
+    cv.height = (cv.clientHeight || 180) * devicePixelRatio;
+  };
   resize(); addEventListener('resize', resize);
   let t = 0;
   const draw = () => {
@@ -207,7 +228,10 @@ const openOp = (i, card) => {
       if (!dlg.open || !visual.contains(image) || !image.naturalWidth) return;
       const columns = getComputedStyle(visual.parentElement).gridTemplateColumns.split(/\s+/);
       const maxWidth = parseFloat(columns[0]) || visual.parentElement.clientWidth;
-      const maxHeight = Math.min(info.getBoundingClientRect().height, innerHeight * 0.68, image.naturalHeight);
+      const stacked = columns.length === 1;
+      const maxHeight = stacked
+        ? Math.min(innerHeight * 0.48, image.naturalHeight)
+        : Math.min(info.getBoundingClientRect().height, innerHeight * 0.68, image.naturalHeight);
       const scale = Math.min(maxHeight / image.naturalHeight, maxWidth / image.naturalWidth, 1);
       const width = Math.max(1, Math.round(image.naturalWidth * scale));
       const height = Math.max(1, Math.round(image.naturalHeight * scale));
@@ -247,8 +271,9 @@ document.querySelectorAll('.work').forEach((card) => {
   const i = +card.dataset.op;
   card.addEventListener('click', () => openOp(i, card));
   card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOp(i, card); } });
-  // tilt + spotlight
+  // tilt + spotlight (mouse/pen only so touch taps don't stick)
   card.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
     const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
     if (!reduce) card.style.transform = `perspective(800px) rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 8}deg) translateY(-4px)`;
@@ -304,6 +329,7 @@ if (matchMedia('(hover:hover)').matches && !reduce) {
 // Magnetic buttons
 if (!reduce) document.querySelectorAll('.btn').forEach((b) => {
   b.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
     const r = b.getBoundingClientRect();
     b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
   });
@@ -315,6 +341,7 @@ const mecha = $('.mecha');
 if (mecha && !reduce) {
   const svg = mecha.querySelector('svg');
   $('.hero').addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
     const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
     svg.style.transform = `perspective(900px) rotateY(${x * 18}deg) rotateX(${-y * 12}deg)`;
   });
@@ -351,6 +378,7 @@ if (pt) {
   const frame = pt.querySelector('.portrait-frame');
   if (!reduce) {
     pt.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
       const r = frame.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
       frame.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg) scale(1.03)`;
     });
