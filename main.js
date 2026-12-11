@@ -98,31 +98,72 @@ if (cv) {
 /* ================= v3 INTERACTIONS ================= */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Mission dossiers — edit these with real project details
+// Project dossiers
 const OPS = [
-  { code: 'OP-001 · 危険度 A · UI/UX', title: 'Tactical Command Dashboard',
-    brief: 'A monitoring dashboard for an operations team that needed to see the state of many systems at a glance.',
-    role: 'UI/UX designer — research, wireframes, visual design and the component library.',
-    out: 'Cleaner hierarchy and faster scanning: critical alerts are visible in under 3 seconds.',
-    tools: ['Figma', 'React', 'Charts'] },
-  { code: 'OP-002 · 危険度 B · WEB APP', title: 'Inventory Matrix',
-    brief: 'Stock and asset tracking for a small business that was still using spreadsheets.',
-    role: 'Full-stack developer — database design, Laravel back end and admin UI.',
-    out: 'Role-based access, stock alerts and monthly reports in one place.',
-    tools: ['Laravel', 'MySQL', 'Blade'] },
-  { code: 'OP-003 · 危険度 B · BRANDING', title: 'Analog Audio Cover Art',
-    brief: 'Visual identity and a cover series for an independent music project.',
-    role: 'Graphic designer — concept, typography, illustration and print files.',
-    out: 'A consistent series of covers and social assets for each release.',
-    tools: ['Illustrator', 'Photoshop'] },
-  { code: 'OP-004 · 危険度 S · SYSTEM', title: 'Resource Distribution Hub',
-    brief: 'An internal tool to plan and distribute resources across several teams.',
-    role: 'Front-end developer and systems analyst.',
-    out: 'One shared schedule instead of scattered chats and sheets.',
-    tools: ['Vue', 'REST API'] },
+  { code: 'OP-001 · 危険度 A · IoT', title: 'IoT Air Quality Monitoring',
+    brief: 'An air quality monitoring project prototyped with the Wokwi simulator.',
+    role: 'IoT project development and simulation.',
+    out: 'An interactive simulation demonstrating an air quality monitoring concept.',
+    tools: ['Wokwi', 'IoT', 'Monitoring'],
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/BMsktY/IOT_Air_Monitor' },
+      { label: 'YouTube demo', href: 'https://youtu.be/InWYPZOFULs?si=rbwauzMfEcePwQsd' },
+    ] },
+  { code: 'OP-002 · 危険度 B · MOBILE', title: 'UPITRA Asset Inventory',
+    brief: 'A mobile application for recording and managing assets at Universitas Pignatelli Triputra.',
+    role: 'Mobile application project.',
+    out: 'A digital inventory resource for campus asset management.',
+    tools: ['Mobile App', 'Asset Inventory'],
+    image: 'assets/Beranda%20(User).jpeg',
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/BMsktY/Inventaris_Aset_UPITRA' },
+      { label: 'Project files', href: 'https://drive.google.com/file/d/18yEShHEeKVaZ0DwYyzDXDOuQyRA5VxOo/view?usp=sharing' },
+    ] },
+  { code: 'OP-003 · 危険度 B · UI/UX', title: 'Expand — Community Skills App',
+    brief: 'An interactive mobile app concept for building communities and developing skills.',
+    role: 'UI/UX design for a mobile experience.',
+    out: 'A Figma design and interactive prototype for the Expand concept.',
+    tools: ['Figma', 'UI/UX', 'Mobile App'],
+    image: 'assets/Desain%20UI%20UX%20Expand.png',
+    links: [
+      { label: 'Figma design', href: 'https://www.figma.com/design/gZFMYtwQC7Rqf6pErY1OsS/Project-UI-UX?node-id=0-1&t=xcM7iCaf4roJWdpd-1' },
+      { label: 'Figma prototype', href: 'https://www.figma.com/proto/gZFMYtwQC7Rqf6pErY1OsS/Project-UI-UX?node-id=2-19&p=f&m=draw&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A19&show-proto-sidebar=1&t=EHSGrlG9xFjMYlUx-1' },
+      { label: 'Project files', href: 'https://drive.google.com/file/d/1V7TmCNqica-9f8duD651by7-uhsoDj8D/view?usp=sharing' },
+      { label: 'YouTube video 1', href: 'https://youtu.be/VPL9Op-B9XY?si=zHUj5r4DBLIehzbv' },
+      { label: 'YouTube video 2', href: 'https://youtu.be/v6gz0d57Dck?si=nD91S3qbKZU93Foh' },
+    ] },
+  { code: 'OP-004 · 危険度 S · TESTING', title: 'Portfolio Website Testing System',
+    brief: 'A sample portfolio website testing project using SonarQube.',
+    role: 'Software testing and code quality analysis.',
+    out: 'A project demonstrating the use of SonarQube in website testing.',
+    tools: ['SonarQube', 'Software Testing'],
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/BMsktY/STQAProject' },
+      { label: 'YouTube demo', href: 'https://youtu.be/R2pSMlyUQP4?si=TDh8I6ndqR_HgJbd' },
+    ] },
+  { code: 'OP-005 · 危険度 B · WEB GAME', title: 'Space War',
+    brief: 'A web-based space war game project.',
+    role: 'Web game project development.',
+    out: 'The source code is available in the project repository.',
+    tools: ['Web', 'Game'],
+    image: 'assets/WarSpace.png',
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/BMsktY/WarSPACE' },
+    ] },
+  { code: 'OP-006 · 危険度 C · WEB APP', title: 'BMI Calculator',
+    brief: 'A mobile-friendly web app for calculating body mass index.',
+    role: 'Responsive web application project.',
+    out: 'A simple way to calculate body mass index from a web browser.',
+    tools: ['Web', 'Responsive Design'],
+    image: 'assets/Tampilan%20Kalkulator%20BMI%20-%20Pria.png',
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/BMsktY/BMI_kalkulator' },
+    ] },
 ];
 const dlg = $('#dossier');
 let lastCard = null;
+let resizeProjectImage = () => {};
+addEventListener('resize', () => resizeProjectImage());
 const openOp = (i, card) => {
   const o = OPS[i]; lastCard = card;
   $('#d-meta').textContent = o.code;
@@ -130,12 +171,76 @@ const openOp = (i, card) => {
   $('#d-brief').textContent = o.brief;
   $('#d-role').textContent = o.role;
   $('#d-out').textContent = o.out;
-  $('#d-tools').innerHTML = o.tools.map((t) => `<li>${t}</li>`).join('');
-  $('#d-visual b').textContent = String(i + 1).padStart(2, '0');
+  const tools = $('#d-tools');
+  tools.replaceChildren(...o.tools.map((text) => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
+  const projectLinks = $('#d-links');
+  projectLinks.replaceChildren(...o.links.map(({ label, href }) => {
+    const link = document.createElement('a');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    return link;
+  }));
+  const visual = $('#d-visual');
+  const visualLabel = visual.querySelector('span');
+  const visualNumber = visual.querySelector('b');
+  const visualHint = visual.querySelector('i');
   const info = dlg.querySelector('.d-info');
+  visual.querySelector('.d-preview-image')?.remove();
+  visual.classList.remove('has-image');
+  visual.style.removeProperty('width');
+  visual.style.removeProperty('height');
+  visual.style.removeProperty('aspect-ratio');
+  visualNumber.textContent = String(i + 1).padStart(2, '0');
+  visualLabel.textContent = o.image ? 'LOADING PREVIEW' : 'IMAGE NOT PROVIDED';
+  visualHint.textContent = o.image ? 'PROJECT PREVIEW' : 'ADD IMAGE TO ASSETS';
+  if (o.image) {
+    const image = document.createElement('img');
+    image.className = 'd-preview-image';
+    image.alt = '';
+    const fitImage = () => {
+      if (!dlg.open || !visual.contains(image) || !image.naturalWidth) return;
+      const columns = getComputedStyle(visual.parentElement).gridTemplateColumns.split(/\s+/);
+      const maxWidth = parseFloat(columns[0]) || visual.parentElement.clientWidth;
+      const maxHeight = Math.min(info.getBoundingClientRect().height, innerHeight * 0.68, image.naturalHeight);
+      const scale = Math.min(maxHeight / image.naturalHeight, maxWidth / image.naturalWidth, 1);
+      const width = Math.max(1, Math.round(image.naturalWidth * scale));
+      const height = Math.max(1, Math.round(image.naturalHeight * scale));
+      visual.style.width = `${width}px`;
+      visual.style.height = `${height}px`;
+      visual.style.aspectRatio = `${image.naturalWidth} / ${image.naturalHeight}`;
+      image.style.width = '100%';
+      image.style.height = '100%';
+    };
+    resizeProjectImage = fitImage;
+    image.onload = () => {
+      if (visual.contains(image)) {
+        visual.classList.add('has-image');
+        fitImage();
+      }
+    };
+    image.onerror = () => {
+      if (visual.contains(image)) {
+        visualLabel.textContent = 'IMAGE NOT FOUND';
+        visualHint.textContent = 'ADD FILE TO ASSETS';
+        image.remove();
+        visual.style.removeProperty('width');
+        visual.style.removeProperty('height');
+        visual.style.removeProperty('aspect-ratio');
+      }
+    };
+    image.src = o.image;
+    visual.prepend(image);
+  }
   info.classList.remove('reveal-lines'); void info.offsetWidth; info.classList.add('reveal-lines');
   [...info.children].forEach((c, k) => (c.style.animationDelay = 0.15 + k * 0.06 + 's'));
   dlg.showModal();
+  requestAnimationFrame(() => resizeProjectImage());
   scramble($('#d-title'));
 };
 document.querySelectorAll('.work').forEach((card) => {

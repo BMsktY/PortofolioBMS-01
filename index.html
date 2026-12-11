@@ -142,32 +142,59 @@
     <h2><span class="tc-jp">操縦者</span>The Pilot</h2>
   </header>
 
-  <div class="about-grid">
-    <figure class="portrait" tabindex="0" role="button" aria-label="Scan pilot photo">
-      <div class="portrait-frame">
-        <div class="pf-scan mono" aria-hidden="true"><span>SCANNING PILOT…</span><span>NAME: BIMA</span><span>ROLE: DESIGNER × DEV</span><span>SYNC: 98.4%</span><span>THREAT: FRIENDLY</span></div>
-        <img src="assets/profile.jpg" alt="Portrait of Bima wearing white gloves, hands folded" width="1080" height="1080" loading="lazy">
-        <span class="pf-tag mono">TEST PLUG 01</span>
-      </div>
-      <figcaption class="mono"><span>MONITOR</span><span class="okbox">CHECK OK</span></figcaption>
-    </figure>
+  <div class="pilot-layout">
+    <nav class="pilot-rail" aria-label="Pilot dossier">
+      <a href="#pilot-profile"><b>01</b><span>PROFILE</span></a>
+      <a href="#pilot-focus"><b>02</b><span>FOCUS</span></a>
+      <a href="#pilot-data"><b>03</b><span>DATA</span></a>
+    </nav>
 
-    <div class="about-info">
-      <article class="panel">
+    <article class="panel pilot-stage">
+      <header class="pilot-stage-head">
+        <div class="pilot-ident">
+          <span class="mono">UNIT-01 / PILOT IDENTIFICATION</span>
+          <h3>BIMASAKTYPUTRA_</h3>
+          <p>GRAPHIC DESIGNER &amp; FRONTEND DEVELOPER</p>
+        </div>
+        <span class="pilot-status mono"><i aria-hidden="true"></i>ACTIVE</span>
+      </header>
+      <figure class="portrait" tabindex="0" role="button" aria-label="Scan pilot photo">
+        <div class="portrait-frame">
+          <div class="pf-scan mono" aria-hidden="true"><span>SCANNING PILOT…</span><span>NAME: BIMASAKTYPUTRA_</span><span>ROLE: GRAPHIC DESIGNER</span><span>SYNC: 98.4%</span><span>THREAT: FRIENDLY</span></div>
+          <img src="assets/profile.jpg" alt="Portrait of Bima wearing white gloves, hands folded" width="1080" height="1080" loading="lazy">
+          <span class="pf-tag mono">TEST PLUG 01</span>
+        </div>
+        <figcaption class="mono"><span>MONITOR</span><span class="okbox">CHECK OK</span></figcaption>
+      </figure>
+    </article>
+
+    <div class="pilot-info">
+      <article class="panel" id="pilot-profile">
         <h3 class="label mono">Profile</h3>
         <p>Information Systems student focused on UI/UX, visual identity and web development. Clean systems, bold look.</p>
       </article>
-      <article class="panel">
+      <article class="panel" id="pilot-focus">
         <h3 class="label mono">Focus</h3>
         <p>Interface design, design systems, front-end builds, and data-driven dashboards.</p>
       </article>
-      <article class="panel stats">
+      <article class="panel stats" id="pilot-data">
         <h3 class="label mono">Pilot data</h3>
-        <dl>
-          <div><dt>Missions</dt><dd data-count="12">0</dd></div>
-          <div><dt>Years</dt><dd data-count="3">0</dd></div>
-          <div><dt>Status</dt><dd class="ok">STANDBY</dd></div>
-        </dl>
+        <div class="pilot-data-columns">
+          <section class="pilot-data-group" aria-label="Personal details">
+            <h4>PERSONAL</h4>
+            <dl>
+              <div><dt>Age</dt><dd>21 yo</dd></div>
+              <div><dt>Gender</dt><dd>Male</dd></div>
+            </dl>
+          </section>
+          <section class="pilot-data-group" aria-label="Portfolio details">
+            <h4>PORTFOLIO</h4>
+            <dl>
+              <div><dt>Projects</dt><dd data-count="6">0</dd></div>
+              <div><dt>Experience</dt><dd data-count="3">0</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
     </div>
   </div>
@@ -178,40 +205,56 @@
 <section class="section" id="works">
   <header class="titlecard">
     <span class="tc-ep">EPISODE:02</span>
-    <h2><span class="tc-jp">作戦記録</span>Classified Missions</h2>
+    <h2><span class="tc-jp">作戦記録</span>About Project</h2>
   </header>
   <div class="works">
     <article class="panel work" data-op="0" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="work-top"><span class="mono">OP-001 · 危険度 A</span><span class="pill">UI/UX</span></div>
-      <h3>Tactical Command Dashboard</h3>
-      <p>Monitoring dashboard with clear hierarchy and live status cards.</p>
-      <ul class="chips"><li>Figma</li><li>React</li><li>Charts</li></ul>
+      <div class="work-top"><span class="mono">OP-001 · 危険度 A</span><span class="pill">IoT</span></div>
+      <h3>IoT Air Quality Monitoring</h3>
+      <p>An air quality monitoring project prototyped with the Wokwi simulator.</p>
+      <ul class="chips"><li>Wokwi</li><li>IoT</li><li>Monitoring</li></ul>
       <span class="open-hint mono">▶ OPEN FILE</span>
-      <span class="stamp">CLASSIFIED</span>
+      <span class="stamp">OPEN DATA</span>
     </article>
     <article class="panel work" data-op="1" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="work-top"><span class="mono">OP-002 · 危険度 B</span><span class="pill">Web App</span></div>
-      <h3>Inventory Matrix</h3>
-      <p>Stock and asset tracking system with role-based access.</p>
-      <ul class="chips"><li>Laravel</li><li>MySQL</li></ul>
+      <div class="work-top"><span class="mono">OP-002 · 危険度 B</span><span class="pill">Mobile</span></div>
+      <h3>UPITRA Asset Inventory</h3>
+      <p>A mobile application for recording and managing university assets.</p>
+      <ul class="chips"><li>Mobile App</li><li>Asset Inventory</li></ul>
       <span class="open-hint mono">▶ OPEN FILE</span>
-      <span class="stamp">CLEARED</span>
+      <span class="stamp">OPEN DATA</span>
     </article>
     <article class="panel work" data-op="2" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="work-top"><span class="mono">OP-003 · 危険度 B</span><span class="pill">Branding</span></div>
-      <h3>Analog Audio Cover Art</h3>
-      <p>Visual identity and cover series for an independent music project.</p>
-      <ul class="chips"><li>Illustrator</li><li>Photoshop</li></ul>
+      <div class="work-top"><span class="mono">OP-003 · 危険度 B</span><span class="pill">UI/UX</span></div>
+      <h3>Expand — Community Skills App</h3>
+      <p>An interactive mobile app concept for building communities and developing skills.</p>
+      <ul class="chips"><li>Figma</li><li>UI/UX</li><li>Mobile App</li></ul>
       <span class="open-hint mono">▶ OPEN FILE</span>
       <span class="stamp">CLEARED</span>
     </article>
     <article class="panel work" data-op="3" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="work-top"><span class="mono">OP-004 · 危険度 S</span><span class="pill">System</span></div>
-      <h3>Resource Distribution Hub</h3>
-      <p>Internal tool to plan and distribute resources across teams.</p>
-      <ul class="chips"><li>Vue</li><li>REST API</li></ul>
+      <div class="work-top"><span class="mono">OP-004 · 危険度 S</span><span class="pill">Testing</span></div>
+      <h3>Portfolio Website Testing System</h3>
+      <p>A sample portfolio website testing project using SonarQube.</p>
+      <ul class="chips"><li>SonarQube</li><li>Software Testing</li></ul>
       <span class="open-hint mono">▶ OPEN FILE</span>
-      <span class="stamp">CLASSIFIED</span>
+      <span class="stamp">OPEN DATA</span>
+    </article>
+    <article class="panel work" data-op="4" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="work-top"><span class="mono">OP-005 · 危険度 B</span><span class="pill">Web Game</span></div>
+      <h3>Space War</h3>
+      <p>A web-based space war game project.</p>
+      <ul class="chips"><li>Web</li><li>Game</li></ul>
+      <span class="open-hint mono">▶ OPEN FILE</span>
+      <span class="stamp">CLEARED</span>
+    </article>
+    <article class="panel work" data-op="5" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="work-top"><span class="mono">OP-006 · 危険度 C</span><span class="pill">Web App</span></div>
+      <h3>BMI Calculator</h3>
+      <p>A mobile-friendly web app for calculating body mass index.</p>
+      <ul class="chips"><li>Web</li><li>Responsive</li><li>Health</li></ul>
+      <span class="open-hint mono">▶ OPEN FILE</span>
+      <span class="stamp">CLEARED</span>
     </article>
   </div>
 </section>
@@ -234,7 +277,7 @@
       <h3 class="label mono">A · Creative</h3>
       <ul class="meters">
         <li><span>UI / UX Design <b>90%</b></span><i style="--v:90%"></i></li>
-        <li><span>Visual Identity <b>80%</b></span><i style="--v:80%"></i></li>
+        <li><span>Photo &amp; Video Editing <b>75%</b></span><i style="--v:75%"></i></li>
         <li><span>Typography &amp; Layout <b>75%</b></span><i style="--v:75%"></i></li>
       </ul>
     </article>
@@ -242,8 +285,8 @@
       <h3 class="label mono">B · Systems</h3>
       <ul class="meters">
         <li><span>Front-end Development <b>85%</b></span><i style="--v:85%"></i></li>
-        <li><span>Database Design <b>75%</b></span><i style="--v:75%"></i></li>
-        <li><span>Systems Analysis <b>70%</b></span><i style="--v:70%"></i></li>
+        <li><span>Database Design <b>70%</b></span><i style="--v:70%"></i></li>
+        <li><span>Systems Analysis <b>75%</b></span><i style="--v:75%"></i></li>
       </ul>
     </article>
   </div>
@@ -256,9 +299,10 @@
     <h2><span class="tc-jp">戦闘記録</span>Mission Log</h2>
   </header>
   <ol class="timeline">
-    <li><span class="mono when">2025 — NOW</span><h3>Freelance UI/UX Designer</h3><p>Design and build websites and dashboards for small clients.</p></li>
-    <li><span class="mono when">2024</span><h3>Graphic Design Intern</h3><p>Social media assets and brand guideline work.</p></li>
-    <li><span class="mono when">2023 — NOW</span><h3>Information Systems Student</h3><p>Focus on human–computer interaction and software engineering.</p></li>
+    <li><span class="mono when">2026</span><h3>Student Staff, Facilities and Infrastructure Bureau, Universitas Pignatelli Triputra</h3><p>Support campus facilities data collection and administration, including asset inventory management.</p></li>
+    <li><span class="mono when">2024</span><h3>PlayStation Rental Operator, Sultan Game 2</h3><p>Served customers and maintained smooth daily operations, helping reduce customer complaints.</p></li>
+    <li><span class="mono when">2023</span><h3>Graphic Designer Intern, PT Printex Solo</h3><p>Created visual designs for print production using CorelDRAW, Canva, and Affinity.</p></li>
+    <li><span class="mono when">2023 — NOW</span><h3>Information Systems Student</h3><p>Focus on Front end developer</p></li>
   </ol>
 </section>
 
@@ -293,6 +337,7 @@
         <h4 class="label mono">Role</h4><p id="d-role"></p>
         <h4 class="label mono">Outcome</h4><p id="d-out"></p>
         <ul class="chips" id="d-tools"></ul>
+        <h4 class="label mono">Project links</h4><div class="d-links" id="d-links"></div>
       </div>
     </div>
   </div>
