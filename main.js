@@ -338,23 +338,26 @@ if (!reduce) document.querySelectorAll('.btn').forEach((b) => {
 
 // Mecha: parallax to mouse + click overdrive
 const mecha = $('.mecha');
-if (mecha && !reduce) {
-  const svg = mecha.querySelector('svg');
-  $('.hero').addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
-    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-    svg.style.transform = `perspective(900px) rotateY(${x * 18}deg) rotateX(${-y * 12}deg)`;
-  });
-}
+let overdriveTimer;
+let recoilTimer;
+const flash = $('#flash');
 mecha?.addEventListener('click', () => {
-  if (mecha.classList.contains('berserk')) return;
+  clearTimeout(overdriveTimer);
+  clearTimeout(recoilTimer);
+  mecha.classList.remove('berserk');
+  document.body.classList.remove('shake');
+  flash.classList.remove('go');
+  void mecha.offsetWidth;
   mecha.classList.add('berserk');
-  if (!reduce) {
-    document.body.classList.add('shake'); $('#flash').classList.add('go');
-    setTimeout(() => { document.body.classList.remove('shake'); $('#flash').classList.remove('go'); }, 520);
-  }
+  void document.body.offsetWidth;
+  document.body.classList.add('shake');
+  flash.classList.add('go');
+  recoilTimer = setTimeout(() => {
+    document.body.classList.remove('shake');
+    flash.classList.remove('go');
+  }, 520);
   syncEl.textContent = '400.0';
-  setTimeout(() => mecha.classList.remove('berserk'), 2500);
+  overdriveTimer = setTimeout(() => mecha.classList.remove('berserk'), 2500);
 });
 
 /* ================= v4 ================= */

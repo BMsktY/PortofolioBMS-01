@@ -79,44 +79,204 @@
     </div>
   </div>
 
-  <!-- original mecha head line-art -->
+  <!-- Anime-inspired pilot portrait -->
   <figure class="mecha">
     <div class="ring r1" aria-hidden="true"></div>
     <div class="ring r2" aria-hidden="true"></div>
     <div class="ring r3" aria-hidden="true"></div>
-    <svg viewBox="0 0 400 440" role="img" aria-label="Mecha head schematic">
+    <svg viewBox="0 0 400 440" role="img" aria-label="Anime-inspired pilot portrait with bobbed hair, a temple device, and a shoulder robot">
       <defs>
-        <linearGradient id="armor" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2a0d12"/><stop offset="1" stop-color="#0e0f13"/>
+        <linearGradient id="armor" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3e111b"/><stop offset="1" stop-color="#110f15"/>
         </linearGradient>
-        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="armorDark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1f080e"/><stop offset="1" stop-color="#090a0e"/>
+        </linearGradient>
+        <linearGradient id="armorMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2e0d15"/><stop offset="1" stop-color="#140c11"/>
+        </linearGradient>
+        <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="38%" stop-color="#ff8a93"/>
+          <stop offset="72%" stop-color="#ff2e3f"/>
+          <stop offset="100%" stop-color="#8a0915" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="coreGlow"><feGaussianBlur stdDeviation="4.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <g class="draw" fill="url(#armor)" stroke="#ff2e3f" stroke-width="2" stroke-linejoin="miter">
-        <!-- horn -->
-        <path d="M200 12 L214 120 L200 140 L186 120 Z"/>
-        <!-- crown -->
-        <path d="M120 120 L186 110 L200 150 L214 110 L280 120 L300 190 L262 200 L200 180 L138 200 L100 190 Z"/>
-        <!-- side armor -->
-        <path d="M100 190 L70 230 L80 330 L130 380 L150 300 L138 200 Z"/>
-        <path d="M300 190 L330 230 L320 330 L270 380 L250 300 L262 200 Z"/>
-        <!-- face plate -->
-        <path d="M138 200 L200 182 L262 200 L250 300 L226 360 L200 372 L174 360 L150 300 Z"/>
-        <!-- jaw -->
-        <path d="M160 330 L200 344 L240 330 L226 400 L200 420 L174 400 Z"/>
-        <!-- vents -->
-        <path d="M178 380 L222 380 M182 392 L218 392 M188 404 L212 404" fill="none"/>
-        <!-- panel lines -->
-        <path d="M100 190 L138 200 M300 190 L262 200 M150 300 L200 312 L250 300 M80 270 L130 260 M320 270 L270 260" fill="none" stroke-width="1"/>
+      <g class="draw" fill="url(#armor)" stroke="#ff2e3f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <!-- clean vertical armor fin on lower right side -->
+        <path d="M366 286 L388 274 L396 284 L396 436 L366 436 Z" fill="url(#armorDark)" stroke-width="1.9"/>
+        <path d="M374 294 L388 286 V436 M381 304 V422" fill="none" stroke-width="1.15" opacity=".82"/>
+
+        <path d="M14 414 L42 436 L24 436 Z" fill="url(#armorDark)" stroke-width="1.5"/>
+        <path d="M282 142 V266 M288 142 V258 M294 140 V248 M299 140 V236" fill="none" stroke-width="1.15" opacity=".8"/>
+        <path d="M282 182 H294 M282 214 H294" fill="none" stroke-width="1" opacity=".6"/>
+
+        <!-- detailed bob hair silhouette & multi-layered hair strand strokes -->
+        <path d="M164 18 C108 20 68 64 64 128 C60 162 44 184 50 214 C56 242 78 262 98 272 L106 260 L114 274 L122 259 L130 274 L138 258 L146 272 L152 254 L158 268 L162 246 L224 242 L230 264 L238 249 L246 266 L254 249 L262 266 L270 248 L278 262 L286 248 C295 210 295 164 286 130 C276 64 232 16 164 18 Z" fill="url(#armorDark)" stroke-width="2.4"/>
+        <path d="M114 32 C92 70 84 120 78 172 M100 44 C78 86 74 138 64 190 M86 64 C68 104 66 150 56 196 M126 28 C108 74 100 134 94 204" fill="none" stroke-width="1" opacity=".76"/>
+        <path d="M68 182 C60 212 74 240 96 260 M78 182 C72 216 86 242 108 260 M92 194 C90 224 102 248 118 262 M106 212 C110 236 120 252 132 262" fill="none" stroke-width="1" opacity=".76"/>
+        <path d="M238 134 C244 174 242 216 236 252 M250 138 C256 178 254 220 248 254 M262 142 C268 182 266 222 260 256 M274 146 C280 184 278 218 272 248 M268 258 L280 274 L274 252" fill="none" stroke-width="1" opacity=".76"/>
+
+        <!-- neck panel & clean left/right neck contours -->
+        <path d="M132 224 L134 276 L194 258 L224 263 C218 246 214 226 214 206 L188 218 Z" fill="url(#armorDark)" stroke="none"/>
+        <path d="M131 232 Q137 254 133 275" fill="none" stroke-width="2.2"/>
+        <path d="M142 248 Q158 258 176 254 M146 260 Q162 266 178 262" fill="none" stroke-width="1" opacity=".65"/>
+        <path d="M188 230 L198 238 L192 246 L204 252 L196 260 L206 265 M194 236 L186 242" fill="none" stroke-width="1.2" opacity=".88"/>
+        <path d="M196 234 A2.5 2.5 0 1 0 201 234 A2.5 2.5 0 1 0 196 234 Z" fill="none" stroke-width="1.1"/>
+
+        <!-- clean tactical jacket torso & left arm contour -->
+        <path d="M100 338 L124 298 L254 286 L346 312 C363 329 377 353 382 382 L392 436 L64 436 C64 402 78 366 100 338 Z" fill="url(#armorMid)" stroke-width="2.5"/>
+        <path d="M112 344 C98 370 91 402 89 436" fill="none" stroke-width="2.1"/>
+        <path d="M68 412 L91 416 M66 418 L90 422" fill="none" stroke-width="1.2" opacity=".85"/>
+
+        <!-- high wrap-around collar, double piping & detailed zig-zag zipper -->
+        <path d="M110 290 Q144 252 194 258 L256 268 Q272 288 250 320 L180 338 L112 318 Z" fill="url(#armor)" stroke-width="2.5"/>
+        <path d="M118 289 Q148 257 192 263 L252 272 M116 314 L180 333 L244 314" fill="none" stroke-width="1" opacity=".75"/>
+        <path d="M171 266 L177 338 M179 266 L185 337" fill="none" stroke-width="1.2"/>
+        <path d="M167 263 L176 263 L175 273 L167 272 Z" fill="url(#armorDark)" stroke-width="1.3"/>
+        <path d="M173 275 L181 279 L173 284 L181 288 L174 293 L182 297 L174 302 L182 306 L175 311 L183 315 L175 320 L183 324 L176 329 L184 333 L177 336" fill="none" stroke-width="1.1"/>
+        <!-- right neck contour line -->
+        <path d="M214 206 C214 228 218 248 224 263" fill="none" stroke-width="2.3"/>
+
+        <!-- face contour, detailed cyber ear implant + pin earrings -->
+        <path d="M90 124 Q84 184 106 216 Q134 246 156 250 Q186 244 214 206 Q228 172 224 128 Z" fill="url(#armorDark)" stroke-width="2.3"/>
+        <path d="M83 163 L95 161 L99 189 L87 191 Z" fill="url(#armorMid)" stroke-width="1.5"/>
+        <path d="M86 168 H94 M87 174 H95 M88 180 H96 M89 185 H97 M91 190 V206 M89 206 A2 2 0 1 0 93 206 A2 2 0 1 0 89 206 Z" fill="none" stroke-width="1.1"/>
+        <path d="M224 150 Q238 152 235 176 Q231 194 220 194 M225 160 Q232 168 226 182 M224 170 H230 M222 194 V210 M220 210 A2 2 0 1 0 224 210 A2 2 0 1 0 220 210 Z" fill="none" stroke-width="1.2"/>
+
+        <!-- cyber face seam, nose bridge cyber patch & sculpted lips -->
+        <path d="M96 196 L122 204 L154 200 L188 204 L214 184 L222 190" fill="none" stroke-width="1.4"/>
+        <path d="M134 164 Q148 154 162 164 L160 176 Q148 168 136 176 Z" fill="url(#armorMid)" stroke-width="1.4"/>
+        <path d="M138 168 H144 M152 168 H158 M139 164 V172 M157 164 V172 M138 180 Q141 185 145 182 M151 182 Q155 185 158 180 M144 186 Q148 190 152 186" fill="none" stroke-width="1.1"/>
+        <path d="M139 203 Q143 199 148 201 Q153 199 157 203 Q153 207 148 207 Q143 207 139 203 Z M143 204 Q148 206 153 204" fill="none" stroke-width="1.1"/>
+        <!-- eyebrows -->
+        <path d="M92 130 Q112 122 132 130 M174 124 Q196 116 216 124" fill="none" stroke-width="1.1" opacity=".82"/>
+        <!-- swept feathered bangs overlapping forehead -->
+        <path d="M134 28 C122 64 116 102 88 138 L102 129 L108 139 L118 124 L123 135 L130 116 C144 132 166 136 182 134 L189 127 L197 136 L216 132 L226 104 C214 70 186 32 134 28 Z" fill="url(#armorDark)" stroke-width="2.2"/>
+        <path d="M138 38 C132 74 140 108 174 130 M148 34 C154 70 166 104 192 130 M166 34 C182 64 198 94 214 120 M122 44 C110 78 104 108 92 134 M188 42 C202 66 212 88 220 110" fill="none" stroke-width="1" opacity=".78"/>
+
+        <!-- high-detail octagonal temple headgear pod + dual-flanged servo reel + CAD ticks -->
+        <g class="scanner-box">
+        <path d="M236 54 L238 34 Q256 22 274 34 L276 54 Z" fill="url(#armorDark)" stroke-width="1.8"/>
+        <path d="M242 42 A10 12 0 1 0 262 42 A10 12 0 1 0 242 42 Z" fill="url(#armorMid)" stroke-width="1.3"/>
+        <path d="M247 42 A5 6 0 1 0 257 42 A5 6 0 1 0 247 42 Z M264 32 V52 M269 34 V52 M242 42 H262" fill="none" stroke-width="1"/>
+        <path d="M232 52 L288 50 L304 68 L306 124 L286 144 L224 142 L210 118 L212 72 Z" fill="url(#armorMid)" stroke-width="2.5"/>
+        <path d="M220 66 L296 64 M222 74 L298 72 M254 46 V66 M248 56 H260 M216 82 H224 M216 130 H224" fill="none" stroke-width="1.15" opacity=".88"/>
+        <path d="M284 80 H297 V87 H284 Z M284 91 H297 V98 H284 Z M284 102 H297 V109 H284 Z M284 113 H297 V120 H284 Z" fill="none" stroke-width="1.2"/>
+        <path d="M298 124 H308 V134 H298 Z M298 134 Q310 150 298 168 Q291 172 288 142" fill="none" stroke-width="1.2" opacity=".82"/>
+        <!-- inner octagonal core bay, 4 beveled clamp plates & corner bolts -->
+        <path d="M222 106 L236 78 H272 L284 106 L272 136 H236 Z" fill="url(#armorDark)" stroke-width="1.9"/>
+        <path d="M236 78 L246 90 M272 78 L262 90 M236 136 L246 122 M272 136 L262 122 M226 106 H236 M272 106 H282" fill="none" stroke-width="1.3"/>
+        <path d="M230 86 A2 2 0 1 0 234 86 A2 2 0 1 0 230 86 Z M274 86 A2 2 0 1 0 278 86 A2 2 0 1 0 274 86 Z M230 126 A2 2 0 1 0 234 126 A2 2 0 1 0 230 126 Z M274 126 A2 2 0 1 0 278 126 A2 2 0 1 0 274 126 Z" fill="none" stroke-width="1.1"/>
+        </g>
+
+        <circle class="shoulder-loop" cx="324" cy="251" r="44" fill="none" stroke="#ff8a93" stroke-width="1.2" stroke-dasharray="14 5 2 5" opacity=".8"/>
+        <!-- high-detail articulated shoulder mecha-cat drone with SQUARE eye frame -->
+        <g class="shoulder-bot">
+        <path d="M324 218 Q326 194 340 186 Q345 184 344 190 Q332 200 328 218" fill="url(#armorDark)" stroke-width="1.7"/>
+        <path d="M326 208 L332 210 M329 201 L335 203 M334 194 L339 197" fill="none" stroke-width="1"/>
+        <path d="M302 224 L300 205 L316 218 M332 218 L345 205 L345 224" stroke-width="1.9"/>
+        <path d="M305 220 L305 212 L311 218 M337 218 L342 212 L342 220" fill="none" stroke-width="1"/>
+        <circle cx="324" cy="251" r="37" stroke-width="2.2"/>
+        <!-- square chamfered visor housing -->
+        <path d="M312 226 H336 L340 230 V252 L336 256 H312 L308 252 V230 Z" fill="url(#armorDark)" stroke-width="1.6"/>
+        <rect x="312" y="230" width="24" height="22" rx="1.5" fill="none" stroke-width="1" opacity=".85"/>
+        <path d="M312 235 H336 M312 247 H336" fill="none" stroke-width=".85" opacity=".7"/>
+        <circle cx="317" cy="241" r="1.8" fill="#ff2e3f" stroke="#ff8a93" stroke-width=".7"/>
+        <circle cx="331" cy="241" r="1.8" fill="#ff2e3f" stroke="#ff8a93" stroke-width=".7"/>
+        <rect x="319" y="237" width="10" height="8" fill="#ff2e3f"/>
+        <path d="M312 264 Q324 270 336 264 M316 271 Q324 275 332 271" fill="none" stroke-width="1.1"/>
+        <path d="M300 273 L310 278 L303 291 Q301 297 293 300 L287 297 L291 284 Z M338 278 L348 273 L354 287 L359 304 Q358 311 350 312 L345 305 L341 291 Z" fill="url(#armorMid)" stroke-width="1.6"/>
+        <path d="M289 296 Q296 299 302 295 M350 308 Q355 311 359 307 M304 278 L300 288 M348 278 L352 288" fill="none" stroke-width="1"/>
+        </g>
+        <circle class="shoulder-beacon" cx="324" cy="241" r="1.7" fill="#fff" stroke="none" filter="url(#coreGlow)"/>
+        <g class="shoulder-target" transform="translate(324 241)" fill="none" stroke="#fff" stroke-width=".8" aria-hidden="true">
+          <rect x="-8" y="-8" width="16" height="16" stroke-dasharray="3 2"/>
+          <path d="M0 -13 V-9 M0 9 V13 M-13 0 H-9 M9 0 H13"/>
+        </g>
+
+        <!-- detailed armored mecha core sphere held at chest -->
+        <path d="M192 436 A59 59 0 1 1 306 436 Z" fill="url(#armorDark)" stroke-width="2.5"/>
+        <path d="M198 408 Q246 384 300 408 M208 390 L224 402 M282 390 L266 402" fill="none" stroke-width="1.2" opacity=".82"/>
+        <path d="M208 408 A2.5 2.5 0 1 0 213 408 A2.5 2.5 0 1 0 208 408 Z M286 408 A2.5 2.5 0 1 0 291 408 A2.5 2.5 0 1 0 286 408 Z M247 380 A2 2 0 1 0 251 380 A2 2 0 1 0 247 380 Z" fill="none" stroke-width="1.1"/>
+
+        <!-- refined armored hand, forearm contour & articulated fingers -->
+        <path d="M364 436 Q350 386 320 358 Q304 353 292 359 L286 426 Q296 432 308 436 Z" fill="url(#armorMid)" stroke-width="2.2"/>
+        <path d="M332 372 Q343 392 348 414 M312 366 L320 382" fill="none" stroke-width="1.1" opacity=".78"/>
+        <!-- thumb & 4 clean articulated fingers with knuckle & nail lines -->
+        <path d="M330 374 C321 362 311 360 301 364 C291 368 287 377 290 383 Q293 387 298 382 C304 375 311 374 319 380 L327 389 Z" fill="url(#armorMid)" stroke="#ff8a93" stroke-width="1.4"/>
+        <path d="M300 359 Q272 352 242 362 Q226 367 221 372 Q230 375 246 371 Q272 364 298 371 Z" fill="url(#armorMid)" stroke-width="1.8"/>
+        <path d="M236 365 L234 372 M268 358 L267 366" fill="none" stroke-width="1" opacity=".85"/>
+        <path d="M298 380 Q268 377 238 387 Q220 393 215 398 Q225 401 242 397 Q270 389 296 394 Z" fill="url(#armorMid)" stroke-width="1.8"/>
+        <path d="M231 390 L229 398 M265 382 L264 390" fill="none" stroke-width="1" opacity=".85"/>
+        <path d="M296 398 Q268 398 242 407 Q226 413 221 418 Q231 421 246 416 Q270 408 294 414 Z" fill="url(#armorMid)" stroke-width="1.8"/>
+        <path d="M236 410 L234 417 M267 402 L266 410" fill="none" stroke-width="1" opacity=".85"/>
+        <path d="M294 415 Q272 418 250 427 Q238 432 235 436 Q245 438 256 434 Q274 427 296 429 Z" fill="url(#armorMid)" stroke-width="1.7"/>
+        <path d="M249 428 L247 435" fill="none" stroke-width="1" opacity=".85"/>
       </g>
-      <!-- eyes -->
+      <!-- animated moving cores (temple headgear core + chest sphere core) -->
+      <g class="core">
+        <!-- temple pod spinning core -->
+        <g class="scanner-core">
+        <g transform="translate(254 106)">
+          <circle cx="0" cy="0" r="24" fill="url(#coreGrad)" opacity=".48" filter="url(#coreGlow)"/>
+          <g class="core-rings">
+          <g class="core-ring-outer" stroke="#ff2e3f" fill="none">
+            <circle cx="0" cy="0" r="21" stroke-width="2" stroke-dasharray="10 5 3 5"/>
+            <path d="M0 -24 V-17 M0 17 V24 M-24 0 H-17 M17 0 H24 M-17 -17 L-12 -12 M17 17 L12 12 M17 -17 L12 -12 M-17 17 L-12 12" stroke-width="1.6"/>
+          </g>
+          <g class="core-ring-inner" stroke="#ff8a93" fill="none">
+            <polygon points="0,-14 12,-7 12,7 0,14 -12,7 -12,-7" stroke-width="1.6"/>
+            <circle cx="0" cy="0" r="9" stroke-width="1.4" stroke-dasharray="4 3"/>
+          </g>
+          </g>
+          <g class="core-orb" filter="url(#coreGlow)">
+            <circle cx="0" cy="0" r="6" fill="url(#coreGrad)"/>
+            <path d="M0 -7 L4.5 0 L0 7 L-4.5 0 Z" fill="#ffffff" opacity=".95"/>
+          </g>
+        </g>
+        </g>
+        <g class="bomb-core">
+        <g transform="translate(226 396)">
+          <circle cx="0" cy="0" r="22" fill="url(#coreGrad)" opacity=".4" filter="url(#coreGlow)"/>
+          <g class="core-rings">
+          <g class="core-ring-outer" stroke="#ff2e3f" fill="none">
+            <circle cx="0" cy="0" r="18" stroke-width="1.8" stroke-dasharray="8 5"/>
+          </g>
+          <g class="core-ring-inner" stroke="#ff8a93" fill="none">
+            <circle cx="0" cy="0" r="12" stroke-width="1.4" stroke-dasharray="4 4"/>
+          </g>
+          </g>
+          <g class="core-orb" filter="url(#coreGlow)">
+            <circle cx="0" cy="0" r="7" fill="url(#coreGrad)"/>
+            <path d="M0 -8 L5 0 L0 8 L-5 0 Z" fill="#ffffff" opacity=".92"/>
+          </g>
+        </g>
+        </g>
+      </g>
+      <!-- expressive anime eyes with detailed iris rings + highlight -->
       <g class="eyes" filter="url(#glow)">
-        <path d="M152 236 L192 248 L188 262 L156 254 Z" fill="#ff2e3f"/>
-        <path d="M248 236 L208 248 L212 262 L244 254 Z" fill="#ff2e3f"/>
+        <path class="eye-frame" d="M92 144 Q114 130 135 146 Q114 157 92 144 Z" fill="none" stroke="#ff2e3f" stroke-width="2.4"/>
+        <path class="eye-frame" d="M94 142 Q114 130 134 144 M98 140 L92 135 M104 137 L99 132" fill="none" stroke="#ff2e3f" stroke-width="1.3"/>
+        <path class="eye-frame" d="M106 145 A9 9 0 1 0 124 145 A9 9 0 1 0 106 145 Z" fill="none" stroke="#ff2e3f" stroke-width="2"/>
+        <path d="M111 145 A4 4 0 1 0 119 145 A4 4 0 1 0 111 145 Z" fill="#ff2e3f"/>
+        <path class="eye-frame" d="M115 135 V141 M115 149 V155 M105 145 H111 M119 145 H125" fill="none" stroke="#ff8a93" stroke-width="1.2"/>
+        <path d="M119 139 A1.8 1.8 0 1 0 122.6 139 A1.8 1.8 0 1 0 119 139 Z" fill="#ffffff"/>
+
+        <path class="eye-frame" d="M173 142 Q196 126 218 142 Q196 155 173 142 Z" fill="none" stroke="#ff2e3f" stroke-width="2.4"/>
+        <path class="eye-frame" d="M175 140 Q196 126 217 140 M212 137 L218 132 M206 133 L210 128" fill="none" stroke="#ff2e3f" stroke-width="1.3"/>
+        <path class="eye-frame" d="M184 142 A9.5 9.5 0 1 0 203 142 A9.5 9.5 0 1 0 184 142 Z" fill="none" stroke="#ff2e3f" stroke-width="2"/>
+        <path d="M189.5 142 A4 4 0 1 0 197.5 142 A4 4 0 1 0 189.5 142 Z" fill="#ff2e3f"/>
+        <path class="eye-frame" d="M193.5 132 V138 M193.5 146 V152 M183.5 142 H189.5 M197.5 142 H203.5" fill="none" stroke="#ff8a93" stroke-width="1.2"/>
+        <path d="M198 136 A1.8 1.8 0 1 0 201.6 136 A1.8 1.8 0 1 0 198 136 Z" fill="#ffffff"/>
+
       </g>
-      <!-- target crosshair -->
-      <g class="cross" stroke="#ff2e3f" stroke-width="1" fill="none" opacity=".7">
-        <circle cx="200" cy="250" r="150" stroke-dasharray="4 8"/>
-        <path d="M200 70 V100 M200 400 V430 M30 250 H60 M340 250 H370"/>
+      <!-- subtle target crosshair -->
+      <g class="cross" stroke="#ff2e3f" stroke-width="1" fill="none" opacity=".38">
+        <circle cx="200" cy="225" r="168" stroke-dasharray="5 9"/>
+        <path d="M200 34 V58 M200 392 V416 M12 225 H36 M364 225 H388"/>
       </g>
     </svg>
     <span class="mecha-hint mono">CLICK UNIT TO OVERDRIVE</span>
